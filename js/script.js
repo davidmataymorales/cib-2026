@@ -41,28 +41,28 @@ const areas = [
 // Descripción de los ponentes
 const speakers = [
     {
-        name: "Dra. Elena Vargas",
-        role: "Directora, Instituto Max Planck",
-        country: "Alemania",
-        img: "https://picsum.photos/id/64/300/300"
+        name: "Mariana Maccioni, Ph.D.",
+        role: "Investigador principal en CONICET",
+        country: "Argentina",
+        area: "Inmunología",
+        img: "assets/speakers/mariana_maccioni.jpg",
+        profile: "https://scholar.google.com/citations?user=Za6Fq_YAAAAJ&hl=es"
     },
     {
-        name: "Dr. Carlos Mendoza",
-        role: "Profesor Titular, UMSA",
-        country: "Bolivia",
-        img: "https://picsum.photos/id/201/300/300"
-    },
-    {
-        name: "Prof. Aisha Khan",
-        role: "Investigadora Principal",
-        country: "India",
-        img: "https://picsum.photos/id/201/300/300"
-    },
-    {
-        name: "Dr. Tomás Rivera",
-        role: "CEO, BioAndes Labs",
+        name: "Ignacio Poblete, Ph.D.",
+        role: "Director del Laboratorio de Ingeniería en Biosistemas, USACH",
         country: "Chile",
-        img: "https://picsum.photos/id/64/300/300"
+        area: "Bioprocesos e ingeniería metabólica",
+        img: "assets/speakers/ignacio_poblete.jpg",
+        profile: "https://scholar.google.com/citations?user=Bj5qFdAAAAAJ&hl=en"
+    },
+    {
+        name: "Timothy Thomson, M.D. Ph.D.",
+        role: "Director e Investigador principal, INDICASAT-AIP",
+        country: "Panamá",
+        area: "Oncología molecular e inmunología tumoral",
+        img: "assets/speakers/timothy_thomson.jpg",
+        profile: "https://indicasat.org.pa/dr-timothy-thomson/"
     }
 ]
 
@@ -108,16 +108,20 @@ function renderSpeakers() {
         const card = document.createElement("div")
         card.className = `bg-white rounded-3xl overflow-hidden card-hover border border-transparent`
         card.innerHTML = `
-            <img src="${speaker.img}" class="w-full h-64 object-cover">
+            <a href="${speaker.profile}" target="_blank" rel="noopener noreferrer" class="block">
+                <img src="${speaker.img}" alt="${speaker.name}" class="w-full h-64 object-cover">
+            </a>
             <div class="p-7">
                 <div class="font-semibold text-lg">${speaker.name}</div>
                 <div class="text-[#00B4A6] text-sm">${speaker.role}</div>
+                <div class="text-sm text-[#64748B] mt-3">Área: <span class="font-semibold text-[#0d3d4d]">${speaker.area}</span></div>
                 <div class="text-xs text-[#64748B] mt-5">${speaker.country}</div>
             </div>
         `
         container.appendChild(card)
     })
 }
+
 
 // Render de boxes de preguntas frecuentes
 function renderFAQs() {
