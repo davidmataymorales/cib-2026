@@ -803,3 +803,12 @@
         align-items: center;
         gap: 1rem;
     }
+
+    /* Parpadeo del botón dorado (solo primera visita; lo activa script.js) */
+    @keyframes cta-blink {
+        0%, 100% { opacity: 1; box-shadow: 0 0 0 0 rgb(245 208 97 / 0.9); }
+        50% { opacity: 0.45; box-shadow: 0 0 0 14px rgb(245 208 97 / 0); }
+    }
+    .cta-blink {
+        animation: cta-blink 1s ease-in-out 6;
+    }

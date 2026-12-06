@@ -148,8 +148,26 @@ function renderFAQs() {
     })
 }
 
+// Parpadeo del botón de agenda: solo la primera vez que la persona entra al sitio
+function setupAgendaBlink() {
+    const cta = document.getElementById("agenda-cta")
+    if (!cta) return
+    try {
+        if (localStorage.getItem("cib2026_agenda_cta_visto")) return
+        localStorage.setItem("cib2026_agenda_cta_visto", "1")
+    } catch (e) {
+        return // sin localStorage (modo privado, etc.): no parpadea
+    }
+    cta.classList.add("cta-blink")
+    cta.addEventListener("animationend", () => cta.classList.remove("cta-blink"), { once: true })
+}
+
+
 // Contador de tiempo antes del congreso
 function startCountdown() {
+    // Si la página no tiene el contador (ids days/hours/minutes), no hacer nada
+    if (!document.getElementById("days") || !document.getElementById("hours") || !document.getElementById("minutes")) return
+
     // Fecha (preliminar) del congreso: 10 de Diciembre 2026 a las 09:00 (hora local)
     const targetDate = new Date("2026-12-10T09:00:00").getTime();
 
@@ -244,7 +262,8 @@ function init() {
 
     startCountdown()
     setupKeyboard()
-    
+    setupAgendaBlink()
+
     // Efecto de sombra de la barra de navegación
     window.addEventListener('scroll', () => {
         const nav = document.querySelector('nav')

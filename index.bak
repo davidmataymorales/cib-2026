@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="format-detection" content="telephone=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Titulo -->
+    <title>Bolivia Innova 2026</title>
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/favicon.png">
+    <link rel="apple-touch-icon" href="assets/favicon.png">
+
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+
+</head>
+<body class="tail-container bg-white text-[#1F2937] overflow-x-hidden">
+
+    <div class="nav-bar bg-white/95" id="navbar">
+        <nav class="wrap nav" aria-label="Principal">
+        <div class="brand-group logo">
+            <a class="brand logo" href="#inicio"><span style="font-weight:600;letter-spacing:0">Grupo</span> B<span class="c-r">O</span>LIVIA <span class="c-y">I</span>NN<span class="c-g">O</span>VA</a>
+            <span class="separador logo" aria-hidden="true"></span>
+            <img class="logo-ucb logo" src="assets/UCB_SC.png" alt="Universidad Católica Boliviana San Pablo">
+        </div>
+        
+        <div class="menu hidden md:flex">
+            <a class="nl" href="#ejes">Ejes</a>
+            <a class="nl" href="#convocatoria">Convocatoria</a>
+            <a class="nl" href="#programa">Programa</a>
+            <a class="nl" href="#inscripcion">Inscripción</a>
+            <a class="nl" href="#contacto">Contacto</a>
+        </div>
+
+        <button onclick="toggleMobileMenu()" 
+                class="md:hidden">
+            <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="fixed top-4 right-4 z-50 flex flex-col gap-2 bg-white/95 backdrop-blur-md p-4 rounded-xl shadow-xl border border-slate-200">
+                <a onclick="navigateToSection('ejes');toggleMobileMenu()" class="nav-link nl" href="#ejes">Ejes</a>
+                <a onclick="navigateToSection('convocatoria');toggleMobileMenu()" class="nav-link nl" href="#convocatoria">Convocatoria</a>
+                <a onclick="navigateToSection('programa');toggleMobileMenu()" class="nav-link nl" href="#programa">Programa</a>
+                <a onclick="navigateToSection('inscripcion');toggleMobileMenu()" class="nav-link nl" href="#inscripcion">Inscripción</a>
+                <a onclick="navigateToSection('contacto');toggleMobileMenu()" class="nav-link nl" href="#contacto">Contacto</a>
+            </div>
+        </div>
+
+        </nav>
+    </div>
+
+    <!-- Botón flotante: guía de cómo llegar a la UCB sede Vallecito (PDF) -->
+    <a href="media/Como_llegar_UCB_Vallecito_desde_Equipetrol.pdf" target="_blank" rel="noopener noreferrer"
+       title="Cómo llegar a la UCB sede Vallecito (PDF)"
+       aria-label="Descargar guía en PDF: cómo llegar a la UCB sede Vallecito"
+       class="group fixed top-20 right-4 sm:right-6 z-40 flex flex-col items-center gap-2 w-28">
+        <span class="flex items-center justify-center w-14 h-14 rounded-full bg-gradient-to-br from-[#E11D48] to-[#EC4899] text-white text-xl shadow-xl shadow-pink-500/40 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-location-dot"></i>
+        </span>
+        <span class="bg-white/80 text-black text-xs font-medium text-center leading-tight px-2 py-1 rounded-md shadow-sm">
+            Cómo llegar a la UCB - Campus Vallecito (PDF)
+        </span>
+    </a>
+
+    <!-- HERO -->
+    <header id="hero" class="hero items-center relative overflow-hidden">
+
+        <!--Background illustrations-->
+        <img src="assets/lateral1.png" alt="" 
+            class="absolute bottom-32 left-12 w-48 opacity-10 illustration-float hidden sm:block" style="animation-delay: 0s;">
+        <img src="assets/lateral2.png" alt="" 
+            class="absolute top-20 right-10 w-64 opacity-10 illustration-float hidden sm:block" style="animation-delay: 8s;">
+
+        <!-- Imagen Banner Pegada al Borde Derecho (Absoluta al Header) -->
+        <div class="hidden xl:block absolute right-0 h-full w-[45%] pointer-events-none z-0 overflow-hidden">
+            <img src="assets/Banner.png" alt="Banner" class="w-full h-full object-cover">
+        </div>        
+
+
+	<!-- Contenido principal -->
+        <div class="flex-1 flex pb-8 md:pb-12">
+            <div class="max-w-screen-xl mx-auto pl-4 sm:pl-8 relative z-5">
+                <div class="grid md:grid-cols-12 gap-8 md:gap-12 items-center">
+                    
+                    <!-- Columna izquierda -->
+                    <div class="md:col-span-7 pt-5">
+                        
+                        <h1 class="hero-title mb-5" aria-label="Bolivia Innova">
+                            <span class="ln" aria-hidden="true"><span class="ch" style="--i:0">B</span><span class="ch c-r" style="--i:1">O</span><span class="ch" style="--i:2">L</span><span class="ch" style="--i:3">I</span><span class="ch" style="--i:4">V</span><span class="ch" style="--i:5">I</span><span class="ch" style="--i:6">A</span></span>
+                            <span class="ln" aria-hidden="true"><span class="ch c-y" style="--i:7">I</span><span class="ch" style="--i:8">N</span><span class="ch" style="--i:9">N</span><span class="ch c-g" style="--i:10">O</span><span class="ch" style="--i:11">V</span><span class="ch" style="--i:12">A</span></span>
+                        </h1>
+
+                        <p class="pre text-white/70">IV Congreso Internacional de</p>
+
+                        <p class="bio mb-5">
+                            <span>BIOTE</span><span style="color:#7FD3E0">C</span><span>N</span><span style="color:#9EC0F2">O</span><span style="color:yellow">LO</span><span style="color:#F79A78">G</span><span>ÍA</span>
+                        </p>
+
+                        <p class="pre text-white/70">
+                            10-12 de diciembre de 2026
+                        </p>
+                        
+                        <p class="place">
+                            Facultad de Biotecnología
+                        </p>
+
+                        <p class="place">
+                           Universidad Católica Boliviana "San Pablo"
+                        </p>
+
+                        <p class="pre text-white/70 mb-5">
+                            Santa Cruz de la Sierra, Bolivia
+                        </p>
+
+                        <p class="lead text-white/70 mb-5">
+                            Tres días para conectar la investigación biotecnológica boliviana con la empresa, la inversión y la política pública.
+                        </p>
+                        
+                        <!-- Imagen Gregor Mendel Solo Móvil-->
+                        <div class="relative sm:hidden justify-center mb-10">
+                            <img src="assets/Banner.png" alt="Banner" class="w-full">
+                        </div>
+
+                        <!-- Botones -->
+                        <div class="flex flex-col sm:flex-row gap-4 mb-5 pr-5">
+                            <button onclick="document.getElementById('inscripcion').scrollIntoView({ behavior: 'smooth' })" 
+                                    class="px-8 py-4 bg-[#D4A017] text-[#0A3D4A] text-lg font-semibold rounded-3xl transition-all flex items-center justify-center gap-x-3">
+                                <span>Inscribirse</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+
+                            <button onclick="document.getElementById('programa').scrollIntoView({ behavior: 'smooth' })" 
+                                    class="px-8 py-4 border-2 border-white/70 hover:border-white text-white text-lg font-medium rounded-3xl transition-all">
+                                Ver programa
+                            </button>
+                        </div>
+
+                        <div class="mb-8">
+                            <a class="link-u" href="#convocatoria"> <u>Enviar un resumen hasta el 30 de noviembre</u></a>
+                        </div>
+                    </div>
+
+                    <!-- Columna derecha -->
+                    <div class="hidden xl:block md:col-span-5"></div>
+                </div>
+            </div>
+        </div>  
+    </header>
+
+    <section class="facts" aria-label="Datos del congreso">
+        <div class="wrap facts-grid text-center md:text-left">
+            <div class="fact" style="--d:0ms"><b>400</b><span>participantes presenciales</span></div>
+            <div class="fact" style="--d:80ms"><b>15–20</b><span>ponentes nacionales e internacionales</span></div>
+            <div class="fact" style="--d:160ms"><b>3 ejes</b><span>biomedicina, ecología y agricultura, emprendimiento e industria</span></div>
+            <div class="fact" style="--d:240ms"><b>30 nov</b><span>fecha límite para enviar resúmenes</span></div>
+        </div>
+    </section>
+
+    <section id="organizan" class="wrap section">
+        <h2 class="h2">Organizan</h2>
+        <div class="org">
+            <img src="assets/Logo_UCB.png" width="500" height="120">
+            <p>Facultad de Biotecnología, Universidad Católica San Pablo, Sede Santa Cruz, y el grupo Bolivia Innova.</p>
+        </div>
+    </section>
+
+
+    <section id="por-que" class="wrap section why">
+        <div class="why-copy reveal">
+            <h2 class="why h2">Biodiversidad de sobra, inversión a la cola</h2>
+            <p class="lead">Bolivia tiene la biodiversidad necesaria para una biotecnología propia, pero su último registro de inversión en investigación no llega a un tercio del promedio regional. La brecha es de conocimiento aplicado, no de recursos.</p>
+            <p class="lead" style="max-width:560px">Cerrarla exige hacer visible la investigación nacional, conectarla con la empresa y convertirla en política pública. El congreso reúne en Santa Cruz de la Sierra a científicos, emprendedores, inversionistas, autoridades y estudiantes para avanzar en los tres.</p>
+        </div>
+        <div class="figures">
+            <div class="figure reveal" style="--d:0ms"><b>0,16&nbsp;%</b><span>del PIB invertido en I+D en Bolivia (2009)<sup>1</sup></span></div>
+            <div class="figure reveal" style="--d:90ms"><b>0,60&nbsp;%</b><span>promedio de América Latina y el Caribe (2023)<sup>2</sup></span></div>
+            <div class="figure reveal" style="--d:180ms"><b>15.345</b><span>especies de plantas vasculares registradas<sup>3</sup></span></div>
+            <div class="figure reveal" style="--d:270ms"><b>2.343</b><span>de ellas, endémicas de Bolivia<sup>3</sup></span></div>
+        </div>
+    </section>
+
+
+    <section id="ejes" class="wrap section bg-white">
+        <div class="head-row">
+            <h2 class="h2">Tres ejes, seis áreas</h2>
+            <p>El programa combina exposición científica con espacios de negocio, formación y encuentro.</p>
+        </div>
+        <div class="axes text-center md:text-left">
+            <div class="axis a1" style="--d:0ms"><span>Eje 1</span><h3>Biomedicina</h3></div>
+            <div class="axis a2" style="--d:100ms"><span>Eje 2</span><h3>Ecología y agricultura</h3></div>
+            <div class="axis a3" style="--d:200ms"><span>Eje 3</span><h3>Emprendimiento e industria</h3></div>
+        </div>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="areas-grid">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <section id="convocatoria" class="cfp">
+        <div class="wrap cfp-in">
+            <div class="head-row">
+            <div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
+                <h2 class="h2">Convocatoria de trabajos</h2>
+                <p class="lead">Priorizamos trabajos originales e inéditos, relevantes para la biotecnología y explicados con claridad: el público incluye estudiantes, empresas, gestores y medios.</p>
+            </div>
+            <div class="deadline">
+                <b>30 de noviembre</b>
+                <span>Fecha límite para enviar resúmenes</span>
+                <a class="btn" href="https://tally.so/r/q554r8" style="margin-top:8px">Enviar un resumen <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+            </div>
+            </div>
+            <div class="rules">
+            <div class="rule" style="--d:0ms"><h3>Resúmenes</h3><p>En español y en .docx, con la plantilla oficial. Título de hasta 20 palabras, hasta 8 autores y un cuerpo de 250–300 palabras: introducción y objetivos, materiales y métodos, resultados y conclusiones. Cierra con “¿Por qué importa?”, de 40–60 palabras en lenguaje accesible.</p></div>
+            <div class="rule" style="--d:100ms"><h3>Trabajos ya publicados</h3><p>Se admiten si indicas la referencia completa de la publicación original (autores, título, revista o libro, año, volumen, páginas y DOI) y si aportan valor a la discusión científica, la transferencia de conocimiento o el debate interdisciplinario.</p></div>
+            <div class="rule" style="--d:200ms"><h3>Pósteres</h3><p>A0 vertical, en español, con un máximo de 800 palabras y 4–6 figuras o tablas, legible a 1,5–2 metros. Cada presentador puede enviar hasta dos resúmenes y debe estar inscrito antes de la fecha límite.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PONENTES -->
+    <section id="ponentes" class="py-12 md:py-16 lg:py-20 px-4 sm:px-6 lg:px-8 bg-[#F8F5F0] hidden">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="flex flex-col md:flex-row md:justify-between md:items-end gap-4 md:gap-0 mb-16">
+                <div>
+                    <span class="text-[#00B4A6]">INSPIRACIÓN CIENTÍFICA</span>
+                    <h2 class="heading-font text-4xl sm:text-6xl md:text-7xl font-bold">Ponentes Confirmados</h2>
+                </div>
+                <a href="#" class="text-[#00B4A6] flex items-center gap-x-2 group md:text-right">
+                    Ver todos 
+                    <span class="transition-transform group-hover:translate-x-1">→</span>
+                </a>
+            </div>
+            
+            <center>
+                <p class="text-xl text-[#0d3d4d] mt-4">En construcción...</p>
+            </center>
+
+            <!--
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8" id="speakers-grid">
+                <-- Populated by JS --
+            </div>
+            -->
+        </div>
+    </section>
+    
+
+    <!-- PROGRAMA -->
+     
+    <section id="programa" class="wrap section prog">
+        <div class="prog-copy">
+            <h2 class="h2">Programa y ponentes</h2>
+            <p class="lead">Tres días, del jueves 10 al sábado 12 de diciembre, con 15–20 ponentes nacionales e internacionales. Publicaremos el programa completo y la lista de ponentes en esta página.</p>
+            <p>Presencial en Santa Cruz de la Sierra, con transmisión en vivo. En español e inglés.</p>
+        </div>
+        <div class="formats" style="--d:120ms">
+            <h3>Formatos</h3>
+            <ul>
+            <li>Conferencias magistrales</li>
+            <li>Simposios especializados</li>
+            <li>Comunicaciones orales</li>
+            <li>Sesión de pósteres con premio</li>
+            <li>Feria de start-ups y demo day</li>
+            <li>Talleres prácticos</li>
+            <li>Mentorías</li>
+            <li>Reuniones bilaterales de networking</li>
+            </ul>
+        </div>
+    </section>
+    
+    <a class="btn" href="pages/agenda.html" style="margin-top:8px">Agenda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+
+    <section class="py-12 md:pt-16 lg:pt-20 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-screen-2xl mx-auto px-8">
+            <div class="max-w-xl mx-auto text-center mb-16">
+                <h2 class="heading-font text-4xl sm:text-6xl md:text-7xl font-bold mb-4">Ponentes</h2>
+                <p class="text-[#64748B]">Tres días de conferencias magistrales, talleres y sesiones paralelas</p>
+            </div>
+
+            <div class="grid justify-center grid-cols-1 md:grid-cols-3 gap-8" id="speakers-grid"></div>
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+
+    <section id="inscripcion" class="wrap section">
+        <div class="head-row">
+            <h2 class="h2">Inscripción</h2>
+            <p>Para presentar un trabajo, el autor presentador debe inscribirse antes del 30 de noviembre.</p>
+        </div>
+        <div class="prices">
+            <div class="price p-pro" style="--d:0ms">
+            <h3>Profesionales</h3>
+            <b>Bs&nbsp;400</b>
+            <a class="btn" href="https://tally.so/r/kd4Xy1?Modalidad=Profesional">Inscribirse como profesional <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+            </div>
+            <div class="price p-stu" style="--d:100ms">
+            <h3>Estudiantes</h3>
+            <b>Bs&nbsp;200</b>
+            <a class="btn dark" href="https://tally.so/r/kd4Xy1?Modalidad=Estudiante">Inscribirse como estudiante <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
+            </div>
+        </div>
+        <p class="note">Patrocinios y alianzas: escríbenos a <strong>congresoboliviainnova@gmail.com</strong>.</p>
+    </section>
+
+
+    <section id="partners" class="wrap section">
+        <div class="partners">
+            <h3>Instituciones participantes</h3>
+            <div class="carousel">
+                <div class="logos_track">
+                    <img src="assets/SOBOIN.png" alt="SoBoIn">
+                    <img src="assets/UMSS.png" alt="UMSS">
+                    <img src="assets/UniFranz.png" alt="Unifranz">
+                    <img src="assets/UAGRM.png" alt="UAGRM">
+                    <img src="assets/UPB.png" alt="UPB">
+                    <img src="assets/SOCEB.png" alt="SOCEB">
+                    <img src="assets/SOBOIN.png" alt="SoBoIn">
+                    <img src="assets/UMSS.png" alt="UMSS">
+                    <img src="assets/UniFranz.png" alt="Unifranz">
+                    <img src="assets/UAGRM.png" alt="UAGRM">
+                    <img src="assets/UPB.png" alt="UPB">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="preguntas" class="wrap section faq pb-20">
+        <h2 class="h2">Preguntas frecuentes</h2>
+        <div class="faq-list" style="--d:100ms">
+            <details><summary>¿Hasta cuándo puedo enviar un resumen?<span class="sign" aria-hidden="true">+</span></summary><div class="ans"><p>Hasta el 30 de noviembre de 2026, a través de la plataforma de envío y con la plantilla oficial.</p></div></details>
+            <details><summary>¿Puedo presentar un trabajo ya publicado?<span class="sign" aria-hidden="true">+</span></summary><div class="ans"><p>Sí, siempre que indiques la referencia completa de la publicación original y que el trabajo sea relevante para el congreso. Damos prioridad a los trabajos inéditos.</p></div></details>
+            <details><summary>¿En qué idioma se presenta?<span class="sign" aria-hidden="true">+</span></summary><div class="ans"><p>Resúmenes y pósteres van en español. Las sesiones del congreso son en español e inglés.</p></div></details>
+            <details><summary>¿Cuántos resúmenes puedo enviar?<span class="sign" aria-hidden="true">+</span></summary><div class="ans"><p>Hasta dos por autor presentador, que debe estar inscrito antes de la fecha límite.</p></div></details>
+            <details><summary>¿Se puede seguir a distancia?<span class="sign" aria-hidden="true">+</span></summary><div class="ans"><p>Sí. El congreso es presencial en Santa Cruz de la Sierra, con transmisión en vivo.</p></div></details>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <section id="contacto">
+        <footer class="bg-[#0A3D4A] text-white">
+            <div class="max-w-screen-2xl mx-auto px-8 pt-20 pb-12">
+                <div class="grid md:grid-cols-12 gap-y-16">
+                    <!-- Logo / Descripción -->
+                    <div class="md:col-span-5">
+                        <a class="brand_foot"> B<span class="c-r">O</span>LIVIA <span class="c-y">I</span>NN<span class="c-g">O</span>VA</a>
+                    </div>
+                    
+                    <!-- Navegación -->
+                    <div class="md:col-span-2">
+                        <div class="uppercase text-xs tracking-widest mb-6 text-white/60">Navegación</div>
+                        <div class="space-y-3 text-sm">
+                            <a href="#ejes" class="block hover:text-[#00B4A6]">Ejes</a>
+                            <a href="#convocatoria" class="block hover:text-[#00B4A6]">Convocatoria</a>
+                            <a href="#programa" class="block hover:text-[#00B4A6]">Programa</a>
+                            <a href="#inscripcion" class="block hover:text-[#00B4A6]">Inscripción</a>
+                        </div>
+                    </div>
+                    
+                    <!-- Contacto -->
+                    <div class="md:col-span-3">
+                        <div class="uppercase text-xs tracking-widest mb-6 text-white/60">Contacto</div>
+                        <div class="space-y-3 text-sm">
+                            <a href="mailto:congresoboliviainnova@gmail.com" class="block hover:text-[#00B4A6]">
+                                congresoboliviainnova@gmail.com
+                            </a>
+                            <a href="tel:+33687943914" class="block hover:text-[#00B4A6]">
+                                +33 6 87 94 39 14
+                            </a>
+                        </div>
+                    </div>
+                    
+                    <!-- Síguenos -->
+                    <div class="md:col-span-2">
+                        <div class="uppercase text-xs tracking-widest mb-6 text-white/60">Síguenos</div>
+                        <div class="flex gap-x-6 text-3xl">
+                            <a href="https://www.facebook.com/p/Congreso-Bolivia-Innova-100063959888965/" class="hover:text-[#00B4A6] transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                            <a href="https://www.instagram.com/bolivia_innova/" class="hover:text-[#00B4A6] transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                            <a href="https://www.linkedin.com/company/congresoboliviainnova/" class="hover:text-[#00B4A6] transition-colors"><i class="fa-brands fa-linkedin"></i></a>
+                            <a href="https://www.youtube.com/channel/UCMcsIRQ9WqEVp-uWhcqkE1A/videos" class="hover:text-[#00B4A6] transition-colors"><i class="fa-brands fa-youtube"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Línea inferior -->
+                <div class="hidden md:block"> 
+                    <div class="border-t border-white/10 mt-20 pt-8 text-xs flex flex-col md:flex-row justify-between items-center text-white/50">
+                        <div>Fuentes:</div>
+                        <div class="mt-4 md:mt-0">Hecho con respeto por la ciencia y la naturaleza</div>
+                    </div>
+                    <div class="text-xs flex flex-col md:flex-row justify-between items-center text-white/50">
+                        <div>1. Banco Mundial, gasto en I+D (% del PIB), Bolivia, 2009.</div>
+                        <div class="mt-4 md:mt-0">© 2026 Bolivia Innova</div>
+                    </div>
+                    <div class="text-xs flex flex-col md:flex-row justify-between items-center text-white/50">
+                        <div>2. RICYT, OEI y UNESCO, El estado de la ciencia 2025.</div>
+                    </div>
+                    <div class="text-xs flex flex-col md:flex-row justify-between items-center text-white/50">
+                        <div>3. Jørgensen, Nee y Beck (2014), Catálogo de las plantas vasculares de Bolivia.</div>
+                    </div>
+                </div>
+
+                <!-- Versión móvil -->
+                <div class="md:hidden">
+                    <div class="border-t border-white/10 mt-20 pt-8 pb-5 text-xs flex flex-col justify-between text-center text-white/50">
+                        <p>Fuentes:</p>
+                        <p>1. Banco Mundial, gasto en I+D (% del PIB), Bolivia, 2009.</p>
+                        <p>2. RICYT, OEI y UNESCO, El estado de la ciencia 2025.</p>
+                        <p>3. Jørgensen, Nee y Beck (2014), Catálogo de las plantas vasculares de Bolivia.</p>
+                    </div>
+                    <div class="text-xs flex flex-col md:flex-row justify-between items-center text-white/50">
+                        <p class="mt-4 md:mt-0">© 2026 Bolivia Innova</p>
+                        <p class="mt-4 md:mt-0">Hecho con respeto por la ciencia y la naturaleza</p>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </section>
+    
+    <!----Scripts en JS---->
+    <script src="js/script.js"></script>
+</body>
+</html>
