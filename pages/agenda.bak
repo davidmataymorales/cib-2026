@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bolivia Innova 2026 · Agenda</title>
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* VOICE: friendly congress companion for students; quick to scan on a phone between sessions.
+   IDEA: the printed pocket program + conference badge (teal lanyard band, big hanging times).
+   PICTURE: the program itself; a badge header with live "Ahora / Próximo" strip.
+   COLOUR and TYPE: congress brand — teal #145F6E dominant, yellow #E8C21A accent, coral for "para estudiantes"; Montserrat + Source Serif 4.
+   LAYOUT: sticky header with ta$, one column ≤ 760px, bottom sheet for session details. */
+:root{color-scheme:only light;
+  --teal:#145F6E;--teal-deep:#145F6E;--teal-ink:#0D4652;--yellow:#E8C21A;--coral:#D9572E;
+  --bg:#FFFFFF;--paper:#EEF5F6;--paper2:#E2EEF0;
+  --ink:#0B1416;--muted:#4D5F63;--line:#D3E2E5;
+  --display:"Montserrat","Helvetica Neue",Arial,sans-serif;--text:"Source Serif 4",Georgia,serif}
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:only light}
+html{background:#FFFFFF}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 var(--text);overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;line-height:1.08}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px))}
+/* badge header */
+.top{background:var(--teal-deep);color:#fff;padding-top:env(safe-area-inset-top,0px)}
+.badge{padding-block:20px 16px;display:grid;gap:6px}
+.brand{font:900 30px/1 var(--display);letter-spacing:-.02em;color:inherit;text-decoration:none}
+.brand .r{color:#FF6B5E}.brand .y{color:var(--yellow)}.brand .g{color:#4CC764}
+.when{font:600 15px/1.35 var(--display);color:#CFE6EA}
+.live{margin-top:10px;background:var(--teal-ink);border-radius:12px;padding:12px 14px;display:grid;gap:4px}
+.live .k{font:700 13px var(--display);color:var(--yellow)}
+.live .t{font:700 17px/1.3 var(--display)}
+.live .s{font-size:15px;color:#CFE6EA}
+.live button{all:unset;cursor:pointer;display:grid;gap:4px}
+.ta${position:sticky;top:0;z-index:5;background:var(--teal-deep);border-top:1px solid #ffffff22}
+.ta$ .wrap{display:flex;gap:4px;overflow-x:auto}
+.tab{flex:1 0 auto;background:none;border:0;color:#CFE6EA;font:700 15px var(--display);padding:14px 10px;min-height:48px;border-bottom:3px solid transparent}
+.tab[aria-selected=true]{color:#fff;border-color:var(--yellow)}
+main{padding-block:18px 64px}
+/* controls */
+.days{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.day{flex:1 0 auto;border:2px solid var(--line);background:var(--bg);border-radius:12px;padding:8px 14px;text-align:left;min-height:56px}
+.day b{display:block;font:800 16px var(--display)}
+.day span{font-size:13px;color:var(--muted)}
+.day[aria-pressed=true]{background:var(--teal-deep);border-color:var(--teal-deep);color:#fff}
+.day[aria-pressed=true] span{color:#CFE6EA}
+.theme{font:700 14px var(--display);color:var(--teal);margin:16px 0 6px}
+.search{width:100%;font:16px var(--text);padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);margin:14px 0 4px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 4px}
+.chip{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 12px;font:600 14px var(--display);min-height:36px}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+/* program */
+.list{display:grid;gap:2px;margin-top:10px}
+.row{display:grid;grid-template-columns:68px minmax(0,1fr) 44px;gap:12px;align-items:start;background:var(--paper);padding:14px 10px 14px 14px;border-radius:4px}
+.row:first-child{border-radius:12px 12px 4px 4px}.row:last-child{border-radius:4px 4px 12px 12px}
+.row.now{background:#FFF6CC;box-shadow:inset 4px 0 0 var(--yellow)}
+.row.past{opacity:.55}
+.row.brk{background:none;padding-block:8px}
+.row.brk .ttl{font:600 15px var(--text);color:var(--muted)}
+.tm{font:800 18px/1.1 var(--display);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tm small{display:block;font:600 13px var(--display);color:var(--muted);margin-top:3px}
+.bd{all:unset;cursor:pointer;display:grid;gap:5px}
+.bd:focus-visible{outline:3px solid var(--yellow);outline-offset:4px;border-radius:4px}
+.kind{font:700 12px var(--display);color:var(--teal)}
+.kind.stu{color:var(--coral)}
+.ttl{font:700 17px/1.3 var(--display)}
+.who{font-size:15px;color:var(--muted)}
+.star{background:none;border:0;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--muted)}
+.star svg{width:24px;height:24px}
+.star[aria-pressed=true]{color:var(--yellow)}
+.star[aria-pressed=true] path{fill:currentColor}
+.empty{background:var(--paper);border-radius:12px;padding:22px;color:var(--muted);text-align:center}
+.note{font-size:14px;color:var(--muted);margin-top:14px}
+/* speakers */
+.spk{display:grid;gap:2px;margin-top:10px}
+.sp{all:unset;cursor:pointer;display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;background:var(--paper);padding:12px 14px;border-radius:4px}
+.sp:focus-visible{outline:3px solid var(--yellow)}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:800 17px var(--display);color:#fff;background:var(--teal-deep)}
+.av.i{background:#2E6FB8}.av.p{background:#B98F00}.av.m{background:#C24E28}
+.sp b{font:700 16px var(--display);display:block}
+.sp span{font-size:14px;color:var(--muted)}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
+.sp .av{color:#fff}
+h2{font-size:24px;margin:22px 0 4px}
+/* info */
+.card{background:var(--paper);border-radius:12px;padding:16px 18px;margin-top:10px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{margin:0 0 6px}
+.axes{display:grid;gap:2px;margin-top:10px}
+.ax{padding:14px 16px;font-family:var(--display);color:#0B1416}
+.ax b{display:block;font-size:13px;font-weight:700}
+.ax span{font-size:19px;font-weight:800}
+.ax:nth-child(1){background:#4FB3C4;border-radius:12px 12px 0 0}.ax:nth-child(2){background:var(--yellow)}.ax:nth-child(3){background:#F27A50;border-radius:0 0 12px 12px}
+ul.tips{margin:6px 0 0;padding-left:20px}ul.tips li{margin-bottom:6px}
+a.btn{display:inline-flex;align-items:center;text-decoration:none;margin-top:8px}
+.addr{font:700 17px/1.35 var(--display)}
+.hot{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px;background:var(--paper);border-radius:12px;overflow:hidden}
+.hot th{font:700 13px var(--display);text-align:left;color:var(--muted);padding:10px 12px;background:var(--paper2)}
+.hot td{padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+.hot td.n{font:700 16px var(--display)}
+.hot td.pr{font:800 16px var(--display);text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hot a{color:var(--teal);overflow-wrap:anywhere}
+.hot .ph{white-space:nowrap}
+@media(max-width:700px){.hot thead{display:none}.hot tr{display:grid;padding:12px 14px;border-top:1px solid var(--line)}.hot tr:first-child{border-top:0}.hot td{display:flow-root;border:0;padding:3px 0 3px 6.5em}.hot td::before{content:attr(data-l);float:left;width:6em;margin-left:-6.5em;font:700 13px/1.6 var(--display);color:var(--muted)}.hot td.n{padding-left:0;font-size:17px}.hot td.n::before{display:none}.hot td.pr{text-align:left}.hot .ph{white-space:normal}}
+.pl{display:grid;gap:2px;margin-top:10px}
+.pi{background:var(--paper);padding:14px 16px;border-radius:4px;display:grid;gap:4px}
+.pl .pi:first-child{border-radius:12px 12px 4px 4px}.pl .pi:last-child{border-radius:4px 4px 12px 12px}
+.pi .h{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pi b{font:700 17px/1.3 var(--display)}
+.pi .tg{font:700 12px var(--display);color:var(--teal)}
+.pi .tg.c{color:var(--coral)}
+.pi p{margin:0;font-size:15px}
+.pi .z{font-size:14px;color:var(--muted)}
+.pi a{font:700 14px var(--display);color:var(--teal);justify-self:start;padding:6px 0}
+.seg{display:flex;gap:8px;margin:14px 0 4px}
+.sos{background:#FDE7E0;border-radius:12px;padding:16px 18px;margin-top:12px}
+.sos h3{font-size:18px;color:#A3361A;margin-bottom:10px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.num{background:#fff;border-radius:10px;padding:10px 8px;text-align:center;text-decoration:none;color:var(--ink);display:grid;gap:2px;min-height:72px;align-content:center}
+.num b{font:900 30px/1 var(--display);color:#C24E28;font-variant-numeric:tabular-nums}
+.num span{font:700 13px var(--display)}
+.sos ul{margin:12px 0 0;padding-left:20px;font-size:15px}.sos li{margin-bottom:5px}
+.sos a{color:#A3361A}
+.org1{background:var(--paper);border-radius:12px;padding:20px;display:flex;flex-wrap:wrap;gap:18px 24px;align-items:center;margin-top:10px}
+.org1 img{width:132px;height:132px;object-fit:contain;background:#fff;border-radius:10px;flex:none}
+.org1 div{flex:1 1 260px;display:grid;gap:6px}
+.org1 b{font:800 19px/1.25 var(--display)}
+.wm{font:900 24px/1 var(--display);letter-spacing:-.02em;color:var(--teal-deep)}
+.wm .r{color:#FF6B5E}.wm .y{color:#C9A400}.wm .g{color:#3BAE55}
+.logo-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:10px}
+.lg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 10px;display:grid;gap:8px;justify-items:center;align-content:start;text-align:center}
+.lg img{height:72px;width:100%;object-fit:contain}
+.lg span{font:600 13px/1.3 var(--display);color:var(--muted)}
+.warn{background:#FFF6CC;border-radius:10px;padding:10px 12px;font-size:15px;margin-top:10px}
+/* sheet */
+.scrim[hidden]{display:none}
+.scrim{position:fixed;inset:0;background:#0008;z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--bg);width:min(760px,100%);max-height:88vh;overflow-y:auto;border-radius:18px 18px 0 0;padding:20px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(20px,env(safe-area-inset-left,0px));display:grid;gap:12px}
+.sheet h3{font-size:24px}
+.meta{font:700 15px var(--display);color:var(--teal)}
+.pp{display:grid;gap:8px}
+.pp div{background:var(--paper);border-radius:10px;padding:10px 12px}
+.pp b{font:700 16px var(--display);display:block}
+.pp span{font-size:15px;color:var(--muted)}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:12px 18px;min-height:48px;font:800 15px var(--display);background:var(--yellow);color:#0B1416}
+.btn.ghost{background:var(--paper2);color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){.sheet{animation:up .25s cubic-bezier(.2,.7,.2,1)}@keyframes up{from{transform:translateY(40px);opacity:.5}}}
+@media(max-width:420px){.row{grid-template-columns:56px minmax(0,1fr) 44px;gap:10px}.tm{font-size:16px}.brand{font-size:26px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap badge">
+    <a class="brand" href="../index.html" aria-label="Volver al inicio de Bolivia Innova 2026">B<span class="r">O</span>LIVIA <span class="y">I</span>NN<span class="g">O</span>VA 2026</a>
+    <div class="when">IV Congreso Internacional de Biotecnología · 10–12 de diciembre · Santa Cruz de la Sierra</div>
+    <div class="live" id="live" aria-live="polite"></div>
+  </div>
+  <nav class="ta$" aria-label="Secciones"><div class="wrap" role="tablist" id="ta$"></div></nav>
+</header>
+<main class="wrap" id="view"></main>
+<div class="scrim" id="scrim" hidden></div>
+
+<script>
+{
+/* Programa tomado de la agenda de la organización (5 dic 2026). Solo se muestran nombres de ponentes confirmados. */
+const UPDATED="5 de diciembre de 2026";
+const DAYS={1:{d:"Jue 10",full:"Jueves 10 de diciembre",theme:"Ciencia y Academia"},2:{d:"Vie 11",full:"Viernes 11 de diciembre",theme:"Innovación y Empresa"},3:{d:"Sáb 12",full:"Sábado 12 de diciembre",theme:"Sociedad y Futuro"}};
+const KINDS={principal:"Conferencia magistral",ponencias:"Ponencias",mesa:"Mesa redonda",educativo:"Espacio educativo",general:"General",pausa:"Pausa",social:"Social"};
+const S=[
+["d1-0830",1,"08:30","09:00","general","Charla inaugural y datos prácticos",["M1"]],
+["d1-0900",1,"09:00","10:00","principal","Conferencia magistral",["P1"]],
+["d1-1000",1,"10:00","10:30","pausa","Pausa",[]],
+["d1-1030",1,"10:30","13:00","ponencias","Investigación nacional: Biomedicina",["N1","N2","N3"]],
+["d1-1300",1,"13:00","14:00","pausa","Almuerzo y sesión de pósters 1",[]],
+["d1-1400",1,"14:00","15:30","mesa","Mesa redonda",[]],
+["d1-1530",1,"15:30","16:00","pausa","Pausa",[]],
+["d1-1600",1,"16:00","17:30","ponencias","Ponencias internacionales",["I1","I2"]],
+["d1-1730",1,"17:30","18:30","educativo","Becas, mi experiencia en el extranjero y cómo elegir una buena pasantía",["M2"]],
+["d1-1930",1,"19:30","","social","Agenda viva: cena de discusión",[]],
+["d2-0830",2,"08:30","09:00","general","Transferencia tecnológica en las universidades",["M3","M6","M7"]],
+["d2-0900",2,"09:00","10:00","principal","Conferencia magistral",["P2"]],
+["d2-1000",2,"10:00","10:30","pausa","Pausa",[]],
+["d2-1030",2,"10:30","13:00","ponencias","AI-Biotech: start-ups locales, emprendedores y ponentes internacionales",["N4","N5","N6"]],
+["d2-1300",2,"13:00","14:00","pausa","Almuerzo, espacio gastronómico y feria de frutas exóticas",[]],
+["d2-1400",2,"14:00","15:30","mesa","Mesa redonda: Empresa y Academia",[]],
+["d2-1530",2,"15:30","16:00","pausa","Pausa",[]],
+["d2-1600",2,"16:00","17:30","ponencias","Ponencias internacionales",["I3","I4"]],
+["d2-1730",2,"17:30","18:30","educativo","Venture Capital y aspectos legales",[]],
+["d2-1830",2,"18:30","19:00","general","BioInnovation Sprint",[]],
+["d2-1930",2,"19:30","","social","Cena con los invitados",[]],
+["d3-0830",3,"08:30","09:00","general","Espacio de patrocinadores",[]],
+["d3-0900",3,"09:00","10:00","principal","Conferencia magistral",["P3"]],
+["d3-1000",3,"10:00","10:30","pausa","Pausa",[]],
+["d3-1030",3,"10:30","13:00","ponencias","Investigación nacional e internacional: Biorremediación, Ecología y Medio Ambiente",["N7","N8","N9"]],
+["d3-1300",3,"13:00","14:00","pausa","Almuerzo y sesión de pósters 3",[]],
+["d3-1400",3,"14:00","15:30","mesa","Mesa redonda: Ciencia y Sociedad",[]],
+["d3-1530",3,"15:30","16:00","pausa","Pausa",[]],
+["d3-1600",3,"16:00","17:00","educativo","Normativa y gobernanza para el uso responsable de las biotecnologías integradas",[]],
+["d3-1700",3,"17:00","18:00","educativo","Divulgación científica, redes sociales e innovación biocultural",["M5"]],
+["d3-1800",3,"18:00","18:30","general","Premios a estudiantes",[]],
+["d3-1830",3,"18:30","19:15","general","Clausura",["M4"]],
+["d3-1930",3,"19:30","","social","Cena y fiesta",[]]
+].map(([id,day,start,end,kind,title,sp])=>({id,day,start,end,kind,title,sp}));
+/* Ponentes confirmados */
+const P={
+P1:{n:"Mariana Maccioni, Ph.D.",r:"Conferencista magistral",img:"assets/mariana.png"},
+P2:{n:"Ignacio Poblete, Ph.D.",r:"Conferencista magistral",img:"assets/ignacio.png"},
+P3:{n:"Timothy Thomson, M.D. Ph.D.",r:"Conferencista magistral",img:"assets/timothy.jpg"},
+N1:{n:"Esdenka Pérez, M.Sc.",r:"Ponente nacional",img:"assets/esdenka.jpg"},
+N3:{n:"Cristina Alonso, M.D.",r:"Ponente nacional",img:"assets/cristina.jpg",t:"Aplicación de un algoritmo para la genotipificación de Trypanosoma cruzi, mediante PCR convencional multilocus"},
+N4:{n:"Corina Marion, M.A.",r:"Ponente nacional",img:"assets/corina.jpg",t:"Ecosistema de startups e inversiones en etapas tempranas (pre-seed y seed) en áreas como fintech, SaaS, comercio electrónico, movilidad, educación y salud (healthtech)."},
+N6:{n:"Jose Luis Garcia",r:"Ponente nacional",t:"Biorremediación y bioinsumos"},
+I1:{n:"Kenji Shoji",r:"Ponente internacional",img:"assets/kenji.png",t:"IA en el descubrimiento de fármacos"},
+I2:{n:"Christian Arias Reyes, Ph. D.",r:"Ponente internacional",img:"assets/christian.jpeg",t:"De la fisiología de altura a la medicina del futuro: aprovechando la plasticidad mitocondrial para combatir la neurodegeneración"},
+I3:{n:"Cesar Peron",r:"Ponente internacional"},
+M1:{n:"Natalia Montellano, Ph.D.",r:"Organización",img:"assets/natalia.jpg",t:"Bienvenida y datos prácticos"},
+M2:{n:"Lucia Alvarado, Ph.D.",r:"Espacio educativo",img:"assets/lucia.png",t:"Conociendo el Junior Community de ALACI"},
+M3:{n:"Andrea Tambo Santos, Pharm.D.",r:"Ponente",img:"assets/andrea.png",t:"Helix Bloom / Universidad Mayor de San Andrés"},
+M4:{n:"Maria Mercedes Roca, Ph.D.",r:"Conferencia de clausura",img:"assets/maria.jpg",t:"Convergencia biodigital, Una Sola Salud y bioeconomía: uso responsable de las biotecnologías integradas"}
+};
+const HOTELS=[
+["Hotel Cortez","Av. Cristóbal de Mendoza N.º 280","reservas@hotelcortez.com",["(591) 3 3331234","(591) 721 54418"],"500","http://hotelcortez.com/","hotelcortez.com"],
+["Apart Hotel Toborochi","C. Jaimes Freyre N.º 7, esq. Av. San Martín, Equipetrol","reservas@suitestoborochi.com",["3 3321919","77888927"],"350","https://suitestoborochi.com/","suitestoborochi.com"],
+["Equipetrol Suites Aparthotel","Av. Noel Kempff Mercado 470, entre Av. Busch y Av. San Martín","reservas@equipetrolsuites.com",["77315851","75000555"],"255","https://www.equipetrolsuites.com","equipetrolsuites.com"],
+["Hampton by Hilton","Av. San Martín, esq. Calle E, Equipetrol Norte","ventas@merincosa.com",["3 3182380","71620774"],"452,40","https://www.hilton.com/en/hotels/srzeqhx-hampton-santa-cruz-equipetrol-bolivia","hilton.com"],
+["Hotel Ibis","2.º anillo, Cristóbal de Mendoza, entre Av. San Martín y Enrique Finot","maria-jose.cesari@accor.com",["6223689","62006416","69000028"],"334","https://all.accor.com/hotel/A151/index.es.shtml","all.accor.com"],
+["Lido Hotel","Calle 21 de Mayo 527","reservas@lidohotelsantacruz.com",["76738339"],"320","https://www.lidohotelsantacruz.com/","lidohotelsantacruz.com"]
+];
+const FOOD=[
+["Casa del Camba","Comida típica cruceña","$ $","Clásico desde 1986 para probar los sabores cambas en un ambiente tranquilo, ideal para ir en grupo.","Av. Cristóbal de Mendoza 1365 (2.º anillo)"],
+["El Aljibe","Comida típica cruceña","$ $","Casa colonial en el centro histórico; uno de los pocos lugares que todavía sirven comida típica de la región.","Calle Potosí, centro"],
+["Sucremanta","Comida boliviana","$ $","Salteñas, pique macho, pailita y chorizo: buena opción para conocer platos de todo el país.","Av. Germán Busch 405"],
+["La Pascana Center","Café y restaurante","$ $","Frente a la plaza principal; jugos naturales y cortes, perfecto para una pausa si paseas por el centro.","Plaza 24 de Septiembre"],
+["Noi","Pizza napolitana","$ $","Pizzas de masa madre en una casona colonial de la Manzana 40, con galería de arte y eventos culturales.","Calle Sucre 50, centro"],
+["Inés España Bistro & Bakery","Cocina de autor y panadería","$ $","Cocina de fusión de una chef cruceña reconocida; muy buscado para brunch y postres.","Consulta la dirección en el mapa"],
+["El Arriero","Parrilla","$ $ $","Carnes a la parrilla, la especialidad de la ciudad. Para una cena con colegas.","Av. San Martín, Equipetrol"],
+["Santo Peccato","Italiana","$ $ $","Pastas y cocina italiana en Equipetrol, cerca de varios de los hoteles recomendados.","Calle Lugones 5, Equipetrol"],
+["Chalet La Suisse","Europea / suiza","$ $ $","Uno de los restaurantes más reconocidos de la ciudad, para una ocasión especial.","Calle Los Gomeros 98"]
+];
+const SIGHTS=[
+["Plaza 24 de Septiembre y Catedral","Centro histórico","El corazón de la ciudad, con palmeras y música. Sube al campanario de la Catedral para ver Santa Cruz desde arriba.","Centro"],
+["Manzana 1 Espacio de Arte","Arte contemporáneo","Galería gratuita junto a la plaza principal, con exposiciones dentro y en la calle. Consulta el horario antes de ir.","Centro, junto a la Catedral"],
+["Casa de la Cultura Raúl Otero Reiche","Cultura","Sobre la plaza principal; acoge exposiciones y muchos de los eventos culturales de la ciudad.","Plaza 24 de Septiembre"],
+["Museo de Historia y Archivo Regional","Museo","Cerámica, fotografía e historia regional. Según las guías, la entrada es libre; abre de lunes a viernes.","Calle Junín 151, centro"],
+["Jardín Botánico","Naturaleza","Más de 200 hectáreas de bosque con senderos, laguna y cactario; con suerte verás perezosos y monos aulladores. Lleva pantalón largo y repelente.","Carretera a Cotoca, Km 8"],
+["Biocentro Güembé","Naturaleza","Mariposario, animales de la región y piscinas naturales, a unos 15–20 minutos de la ciudad. Bueno para el domingo después del congreso.","Camino a Porongo"],
+["Lomas de Arena","Parque regional","Dunas de arena en medio del verde, a unos 45 minutos. Se necesita vehículo 4×4 para llegar.","Al sur de la ciudad"],
+["Equipetrol y Ventura Mall","Vida nocturna y compras","La zona más animada para salir a comer o tomar algo; ahí está el centro comercial más grande de la ciudad.","Equipetrol"]
+];
+const mapUrl=n=>"https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(n+", Santa Cruz de la Sierra, Bolivia");
+const PARTNERS=[
+["../assets/SOBOIN.png","Sociedad Boliviana de Inmunología (SoBoIn)"],
+["../assets/UMSS.png","Universidad Mayor de San Simón (UMSS)"],
+["../assets/Unifranz.png","Universidad Privada Franz Tamayo (Unifranz)"],
+["../assets/UAGRM.png","Universidad Autónoma Gabriel René Moreno (UAGRM)"],
+["../assets/UPB.png","Universidad Privada Boliviana (UPB)"],
+["../assets/SOCEB.png","Sociedad Científica de Estudiantes de Biología y Biotecnología - UMSS (SOCEBB)"]
+];
+const STUDENT=new Set(["d1-1300","d1-1730","d2-1730","d2-1830","d3-1300","d3-1700","d3-1800"]);
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toMin=t=>{const m=/^(\d{1,2}):(\d{2})/.exec(t||"");return m?+m[1]*60+ +m[2]:null};
+const endMin=x=>toMin(x.end)??toMin(x.start)+90;
+let fav=new Set();try{fav=new Set(JSON.parse(localStorage.getItem("bi-fav")||"[]"))}catch{}
+const saveFav=()=>{try{localStorage.setItem("bi-fav",JSON.stringify([...fav]))}catch{}};
+const st={tab:"programa",day:1,q:"",f:"todo"};
+
+/* Hora de Bolivia (UTC−4, sin horario de verano) */
+function boNow(){const d=new Date(Date.now()-4*3600e3);return{y:d.getUTCFullYear(),mo:d.getUTCMonth()+1,da:d.getUTCDate(),min:d.getUTCHours()*60+d.getUTCMinutes()}}
+function eventDay(){const n=boNow();return(n.y===2026&&n.mo===12&&n.da>=10&&n.da<=12)?n.da-9:0}
+function status(x){const n=boNow(),ed=eventDay();
+  if(n.y>2026||(n.y===2026&&n.mo===12&&n.da>12))return"past";
+  if(!ed||x.day>ed)return"";if(x.day<ed)return"past";
+  const a=toMin(x.start),b=endMin(x);return n.min>=b?"past":n.min>=a?"now":"";}
+function people(x){return x.sp.filter(c=>P[c])}
+function whoLine(x){const p=people(x).map(c=>P[c].n);
+  if(p.length)return p.join(" · ")+(x.sp.length>p.length?" y más por confirmar":"");
+  return(x.kind==="pausa"||x.kind==="social")?"":(x.sp.length||["mesa","educativo"].includes(x.kind))?"Ponentes por confirmar":"";}
+const starSvg='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8L3.5 9.7l5.9-.9z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>';
+
+function renderLive(){const ed=eventDay(),n=boNow();let html;
+  if(!ed){const start=Date.UTC(2026,11,10),today=Date.UTC(n.y,n.mo-1,n.da),dd=Math.round((start-today)/864e5);
+    html=dd>0?`<span class="k">Faltan ${dd} ${dd===1?"día":"días"}</span><span class="t">Primera sesión: jueves 10, 08:30</span><span class="s">Charla inaugural y datos prácticos</span>`
+      :`<span class="k">¡Gracias por participar!</span><span class="t">El congreso terminó el 12 de diciembre</span>`;}
+  else{const day=S.filter(x=>x.day===ed&&x.kind!=="pausa");const now=S.filter(x=>x.day===ed&&status(x)==="now")[0];const next=day.find(x=>toMin(x.start)>n.min);
+    html=(now?`<button type="button" data-open="${now.id}"><span class="k">Ahora · ${esc(now.start)}${now.end?"–"+esc(now.end):""}</span><span class="t">${esc(now.title)}</span></button>`:"")+
+      (next?`<button type="button" data-open="${next.id}"><span class="k">Próximo · ${esc(next.start)}</span><span class="${now?"s":"t"}">${esc(next.title)}</span></button>`:(!now?`<span class="t">Fin de las actividades de hoy</span>`:""));}
+  $("live").innerHTML=html;}
+
+function renderTa$(){const t=[["programa","Programa"],["mi-agenda","Mi agenda"+(fav.size?` (${fav.size})`:"")],["ponentes","Ponentes"],["info","Info"],["ciudad","Ciudad"],["organizan","Organizan"]];
+  $("ta$").innerHTML=t.map(([id,l])=>`<button class="tab" role="tab" aria-selected="${st.tab===id}" data-tab="${id}">${l}</button>`).join("");}
+
+function rowHtml(x,showDay){const s=status(x),brk=x.kind==="pausa";const stu=STUDENT.has(x.id);
+  return`<div class="row ${s}${brk?" brk":""}">
+    <div class="tm">${esc(x.start)}${x.end?`<small>${esc(x.end)}</small>`:""}${showDay?`<small>${DAYS[x.day].d}</small>`:""}</div>
+    <button class="bd" type="button" data-open="${x.id}">${brk?"":`<span class="kind${stu?" stu":""}">${s==="now"?"Ahora · ":""}${stu?"Para estudiantes · ":""}${KINDS[x.kind]}</span>`}
+      <span class="ttl">${esc(x.title)}</span>${whoLine(x)?`<span class="who">${esc(whoLine(x))}</span>`:""}</button>
+    ${brk?"<span></span>":`<button class="star" type="button" data-fav="${x.id}" aria-pressed="${fav.has(x.id)}" aria-label="${fav.has(x.id)?"Quitar de":"Añadir a"} mi agenda: ${esc(x.title)}">${starSvg}</button>`}
+  </div>`;}
+
+function match(x){const q=st.q.trim().toLowerCase();
+  if(st.f==="estudiantes"&&!STUDENT.has(x.id))return false;
+  if(st.f==="charlas"&&!["principal","ponencias","mesa","educativo"].includes(x.kind))return false;
+  if(!q)return true;
+  return[x.title,KINDS[x.kind],...people(x).map(c=>P[c].n+" "+(P[c].t||""))].join(" ").toLowerCase().includes(q);}
+
+function renderProgram(){const q=st.q.trim();
+  const list=q?S.filter(match):S.filter(x=>x.day===st.day&&match(x));
+  return`<div class="days" role="group" aria-label="Día">${[1,2,3].map(d=>`<button class="day" type="button" data-day="${d}" aria-pressed="${!q&&st.day===d}"><b>${DAYS[d].d} dic</b><span>${DAYS[d].theme}</span></button>`).join("")}</div>
+  <input class="search" id="q" type="search" placeholder="Buscar sesión, tema o ponente" value="${esc(st.q)}" aria-label="Buscar en el programa">
+  <div class="filters" role="group" aria-label="Filtro">${[["todo","Todo"],["charlas","Solo charlas"],["estudiantes","Para estudiantes"]].map(([k,l])=>`<button class="chip" type="button" data-f="${k}" aria-pressed="${st.f===k}">${l}</button>`).join("")}</div>
+  ${q?`<p class="theme">${list.length} resultado${list.length===1?"":"s"} en los tres días</p>`:`<p class="theme">${DAYS[st.day].full} · ${DAYS[st.day].theme}</p>`}
+  ${list.length?`<div class="list">${list.map(x=>rowHtml(x,!!q)).join("")}</div>`:`<div class="empty">No hay sesiones con ese filtro.</div>`}
+  <p class="note">Horario de Bolivia. Toca una sesión para ver detalles y la estrella para guardarla en tu agenda. Programa actualizado al ${UPDATED}; puede haber cambios.</p>`;}
+
+function renderMine(){const list=S.filter(x=>fav.has(x.id));
+  if(!list.length)return`<h2>Mi agenda</h2><div class="empty" style="margin-top:12px">Aún no guardaste sesiones. En el programa, toca la estrella de las charlas que no te quieres perder y aparecerán aquí, en orden.</div>`;
+  return`<h2>Mi agenda</h2>`+[1,2,3].map(d=>{const l=list.filter(x=>x.day===d);return l.length?`<p class="theme">${DAYS[d].full}</p><div class="list">${l.map(x=>rowHtml(x)).join("")}</div>`:""}).join("")+
+  `<p class="note">Tu agenda se guarda solo en este navegador.</p>`;}
+
+function renderSpeakers(){const groups=[["Conferencias magistrales",c=>c[0]==="P"],["Ponentes internacionales",c=>c[0]==="I"],["Ponentes nacionales",c=>c[0]==="N"],["Espacios educativos, apertura y clausura",c=>c[0]==="M"]];
+  return groups.map(([h,f])=>{const cs=Object.keys(P).filter(f);if(!cs.length)return"";
+    return`<h2>${h}</h2><div class="spk">${cs.map(c=>{const p=P[c],x=S.find(s=>s.sp.includes(c));const ini=p.n.replace(/^(Dra?\.|Ph\. D\.)\s*/,"").split(/\s+/).slice(0,2).map(w=>w[0]).join("");
+      return`<button class="sp" type="button" data-open="${x?x.id:""}"><span class="av ${c[0].toLowerCase()}" aria-hidden="true">${p.img?`<img src="${esc(p.img)}" alt="">`:esc(ini)}</span><span><b>${esc(p.n)}</b><span>${x?DAYS[x.day].d+" · "+esc(x.start)+" · ":""}${esc(p.t||p.r)}</span></span></button>`}).join("")}</div>`}).join("")+
+  `<p class="note">Solo aparecen ponentes con participación confirmada. Iremos sumando nombres.</p>`;}
+
+function renderInfo(){return`<div class="sos" id="emergencias"><h3>Números de emergencia</h3>
+    <div class="nums"><a class="num" href="tel:110"><b>110</b><span>Policía</span></a><a class="num" href="tel:118"><b>118</b><span>Ambulancia</span></a><a class="num" href="tel:119"><b>119</b><span>Bomberos</span></a></div>
+    <ul>
+      <li><b>Violencia de género:</b> 800 14 0348 (línea gratuita).</li>
+      <li><b>Hospital público:</b> Hospital Universitario Japonés, Av. Japón, 3.er anillo. <a href="${esc(mapUrl("Hospital Universitario Japonés"))}" target="_blank" rel="noopener">Ver en el mapa</a></li>
+      <li><b>Clínica privada:</b> Clínica Foianini, Av. Irala 468. <a href="${esc(mapUrl("Clínica Foianini, Av. Irala 468"))}" target="_blank" rel="noopener">Ver en el mapa</a></li>
+      <li><b>Durante el congreso:</b> avisa a cualquier persona de la organización o escribe a congresoboliviainnova@gmail.com. Teléfono de la UCB: +591 3 3000100.</li>
+    </ul></div>
+  <h2>El congreso</h2>
+  <div class="card"><h3>Fechas y lugar</h3><p>Del jueves 10 al sábado 12 de diciembre de 2026. Las actividades empiezan a las 08:30 cada día.</p>
+    <p class="addr">Universidad Católica Boliviana «San Pablo», campus Santa Cruz (Vallecito)</p>
+    <p>Km 9 de la Carretera al Norte, Av. Milton Parra, zona El Vallecito, al norte de la ciudad. Teléfono de la universidad: +591 3 3000100.</p>
+    <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=-17.6954617,-63.1507274" target="_blank" rel="noopener">Abrir en Google Maps</a>
+    <p class="warn">No es la Unidad de Postgrado de la UCB en Equipetrol (Av. San Martín): el congreso es en el campus del Km 9.</p></div>
+  <h2>Dónde alojarse</h2>
+  <p>Hoteles recomendados por la organización. Reserva directamente con cada hotel.</p>
+  <table class="hot"><thead><tr><th>Hotel</th><th>Dirección</th><th>Correo</th><th>Teléfono</th><th style="text-align:right">Precio ($)</th><th>Sitio web</th></tr></thead><tbody>${HOTELS.map(([n,a,m,ph,p,u,ul])=>`<tr><td class="n">${esc(n)}</td><td data-l="Dirección">${esc(a)}</td><td data-l="Correo"><a href="mailto:${esc(m)}">${esc(m)}</a></td><td data-l="Teléfono">${ph.map(x=>`<span class="ph">${esc(x)}</span>`).join("<br>")}</td><td class="pr" data-l="Precio">${esc(p)}</td><td data-l="Sitio web"><a href="${esc(u)}" target="_blank" rel="noopener">${esc(ul)}</a></td></tr>`).join("")}</tbody></table>
+  <p class="note">Precios de referencia; confirma la tarifa y la disponibilidad con el hotel al reservar. Estos hoteles están en la ciudad, no junto al campus: revisa «Cómo llegar».</p>
+  <div class="card"><h3>Cómo llegar</h3><ul class="tips">
+    <li><b>El recorrido:</b> desde el centro o Equipetrol, sal al 4.º anillo, toma la Av. Cristo Redentor (ex Banzer) y sigue siempre hacia el norte por la Carretera al Norte hasta el Km 9.</li>
+    <li><b>En micro ($ 3):</b> según Moovit, las líneas 113, 71 y 22 pasan cerca del campus. Pregunta al chofer si pasa por la «Católica» o el «Km 9»: muchas líneas van a Warnes y no todas entran por la Av. Milton Parra. Desde Equipetrol no hay línea directa.</li>
+    <li><b>Bus de la UCB:</b> la universidad tiene un transporte para estudiantes que sale del 2.º anillo, Parroquia La Santa Cruz casi Av. Banzer, hacia el campus. Confirma con la UCB si funciona en los días del congreso.</li>
+    <li><b>Taxi o app:</b> es la opción más directa. Para volver de noche (las cenas empiezan a las 19:30), pide el taxi por app en lugar de tomarlo en la calle.</li>
+    <li><b>Con tiempo:</b> la Carretera al Norte se congestiona en hora punta. Sal con al menos una hora de margen para llegar a las 08:30.</li></ul>
+    <p class="note">Revisa tu ruta en Moovit o Google Maps antes de salir: las líneas de micro cambian de recorrido con frecuencia.</p></div>
+  <p class="theme">Un eje por día</p>
+  <div class="axes">${[1,2,3].map(d=>`<div class="ax"><b>${DAYS[d].full}</b><span>${DAYS[d].theme}</span></div>`).join("")}</div>
+  <div class="card"><h3>Pensado para estudiantes</h3><ul class="tips">
+    <li><b>Pósters:</b> sesiones durante el almuerzo del jueves y del sábado (13:00–14:00).</li>
+    <li><b>Becas y pasantías:</b> espacio educativo el jueves a las 17:30.</li>
+    <li><b>Venture Capital y aspectos legales:</b> viernes a las 17:30, seguido del BioInnovation Sprint.</li>
+    <li><b>Divulgación científica:</b> sábado a las 17:00.</li>
+    <li><b>Premios a estudiantes:</b> sábado a las 18:00, antes de la clausura.</li></ul></div>
+  <div class="card"><h3>Consejos</h3><ul class="tips">
+    <li>Llega temprano el jueves: la charla inaugural da los datos prácticos del evento.</li>
+    <li>Guarda tus charlas con la estrella y revisa «Mi agenda» cada mañana.</li>
+    <li>Añade esta página a la pantalla de inicio de tu celular para abrirla como una app.</li></ul></div>`;}
+
+function renderCity(){const sub=st.city||"comer";
+  const items=sub==="comer"?FOOD.map(([n,t,p,d,z])=>`<div class="pi"><div class="h"><b>${esc(n)}</b><span class="tg c">${esc(p)}</span></div><span class="tg">${esc(t)}</span><p>${esc(d)}</p><span class="z">${esc(z)}</span><a href="${esc(mapUrl(n))}" target="_blank" rel="noopener">Ver en el mapa</a></div>`)
+    :SIGHTS.map(([n,t,d,z])=>`<div class="pi"><b>${esc(n)}</b><span class="tg">${esc(t)}</span><p>${esc(d)}</p><span class="z">${esc(z)}</span><a href="${esc(mapUrl(n))}" target="_blank" rel="noopener">Ver en el mapa</a></div>`);
+  return`<h2>Santa Cruz de la Sierra</h2><p>Aprovecha las noches y el domingo para conocer la ciudad.</p>
+  <div class="seg" role="group" aria-label="Sección"><button class="chip" type="button" data-city="comer" aria-pressed="${sub==="comer"}">Dónde comer</button><button class="chip" type="button" data-city="conocer" aria-pressed="${sub==="conocer"}">Qué conocer</button></div>
+  <div class="pl">${items.join("")}</div>
+  ${sub==="comer"?`<p class="note">$ $: precio moderado · $ $ $: más caro. Prueba la comida cruceña: yuca, plátano, maíz, arroz y mucha carne.</p>`:""}
+  <p class="note">Recomendaciones basadas en guías y reseñas públicas. Confirma horarios antes de ir y, de noche, muévete en taxi por app.</p>`;}
+
+function renderOrg(){return`<h2>Organizan</h2>
+  <div class="org1"><img src="../assets/UCB_SC.png" alt="Universidad Católica Boliviana «San Pablo»" width="132" height="132">
+    <div><b>Facultad de Biotecnología</b><span>Universidad Católica Boliviana «San Pablo», Sede Santa Cruz</span></div></div>
+  <div class="org1"><div><span class="wm" aria-label="Bolivia Innova">B<span class="r">O</span>LIVIA <span class="y">I</span>NN<span class="g">O</span>VA</span><span>Equipo Bolivia Innova</span></div></div>
+  <h2>Instituciones participantes</h2>
+  <div class="logo-grid">${PARTNERS.map(([src,n])=>`<div class="lg"><img src="${esc(src)}" alt="${esc(n||"Institución participante")}" loading="lazy">${n?`<span>${esc(n)}</span>`:""}</div>`).join("")}</div>
+  <p class="note">Gracias a todas las instituciones que hacen posible Bolivia Innova 2026.</p>`;}
+
+function render(){renderLive();renderTa$();
+  const v={programa:renderProgram,"mi-agenda":renderMine,ponentes:renderSpeakers,info:renderInfo,ciudad:renderCity,organizan:renderOrg}[st.tab]();
+  $("view").innerHTML=v;}
+
+function openSession(id){const x=S.find(s=>s.id===id);if(!x)return;const ps=people(x),pend=x.sp.length-ps.length,stu=STUDENT.has(x.id);
+  $("scrim").innerHTML=`<div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t">
+    <span class="meta">${DAYS[x.day].full} · ${esc(x.start)}${x.end?"–"+esc(x.end):""}</span>
+    <h3 id="sh-t">${esc(x.title)}</h3>
+    <span class="kind${stu?" stu":""}">${stu?"Para estudiantes · ":""}${KINDS[x.kind]} · Eje: ${DAYS[x.day].theme}</span>
+    ${ps.length?`<div class="pp">${ps.map(c=>`<div><b>${esc(P[c].n)}</b><span>${esc(P[c].t||P[c].r)}</span></div>`).join("")}</div>`:""}
+    ${pend>0||(!ps.length&&["mesa","educativo"].includes(x.kind))?`<p class="who">${ps.length?"Más ponentes por confirmar.":"Ponentes por confirmar."}</p>`:""}
+    <div class="acts">${x.kind==="pausa"?"":`<button class="btn" type="button" data-fav="${x.id}" aria-pressed="${fav.has(x.id)}">${fav.has(x.id)?"Quitar de mi agenda":"Guardar en mi agenda"}</button>`}<button class="btn ghost" type="button" data-close>Cerrar</button></div></div>`;
+  $("scrim").hidden=false;$("scrim").querySelector("[data-close]").focus();}
+function closeSheet(){$("scrim").hidden=true;$("scrim").innerHTML="";}
+
+function go(tab){st.tab=tab;try{if(location.hash.slice(1)!==tab)history.replaceState(null,"","#"+tab);}catch{}render();window.scrollTo({top:0});}
+
+document.addEventListener("click",e=>{const t=e.target.closest("button");
+  if(e.target.id==="scrim"){closeSheet();return}
+  if(!t)return;
+  if(t.dataset.tab)go(t.dataset.tab);
+  else if(t.dataset.day){st.day=+t.dataset.day;st.q="";render();}
+  else if(t.dataset.f){st.f=t.dataset.f;render();}
+  else if(t.dataset.city){st.city=t.dataset.city;render();}
+  else if(t.dataset.fav){const id=t.dataset.fav;fav.has(id)?fav.delete(id):fav.add(id);saveFav();const open=!$("scrim").hidden;render();if(open)openSession(id);}
+  else if(t.dataset.open)openSession(t.dataset.open);
+  else if("close"in t.dataset)closeSheet();});
+document.addEventListener("input",e=>{if(e.target.id==="q"){st.q=e.target.value;const pos=e.target.selectionStart;render();const i=$("q");i.focus();try{i.setSelectionRange(pos,pos)}catch{}}});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("scrim").hidden)closeSheet();});
+const routes=["programa","mi-agenda","ponentes","info","ciudad","organizan"];
+const fromHash=()=>{let h="";try{h=location.hash.slice(1)}catch{};st.tab=routes.includes(h)?h:"programa";};
+window.addEventListener("hashchange",()=>{fromHash();render();});
+fromHash();const ed=eventDay();if(ed)st.day=ed;
+render();
+const tick=setInterval(()=>{if($("scrim").hidden&&document.activeElement?.id!=="q")render();},60000);
+}
+</script>
+</body>
+</html>

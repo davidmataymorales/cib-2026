@@ -136,12 +136,8 @@
 
                             <a id="agenda-cta" href="pages/agenda.html"
                             class="px-8 py-4 bg-gradient-to-br from-[#F5D061] to-[#D4A017] hover:from-[#F8DC86] hover:to-[#E0AC1E] text-[#0A3D4A] text-lg font-semibold rounded-3xl transition-all flex items-center justify-center">
-                                Ver programa
+                                Ver agenda
                             </a>
-                        </div>
-
-                        <div class="mb-8">
-                            <a class="link-u" href="#convocatoria"> <u>Enviar un resumen hasta el 30 de noviembre</u></a>
                         </div>
                     </div>
 
@@ -200,7 +196,7 @@
         </div>
     </section>
 
-    <section id="convocatoria" class="cfp">
+    <section id="convocatoria" class="cfp hidden">
         <div class="wrap cfp-in">
             <div class="head-row">
             <div style="display:flex;flex-direction:column;gap:16px;max-width:680px">
@@ -269,10 +265,23 @@
             <li>Reuniones bilaterales de networking</li>
             </ul>
         </div>
+
+        <!-- Visor del programa en PDF -->
+        <div style="flex:1 1 100%; min-width:0">
+
+            <iframe src="media/programa-cib-2026.pdf#view=FitH"
+                    title="Programa del congreso Bolivia Innova 2026 (PDF)"
+                    loading="lazy"
+                    style="width:100%; height:80vh; min-height:480px; border:1px solid #D3E2E5; border-radius:12px; background:#f8fafc">
+            </iframe>
+
+            <p style="margin-top:12px">
+                ¿No se ve bien en tu dispositivo?
+                <a class="btn" href="media/programa-cib-2026.pdf" target="_blank" rel="noopener noreferrer" download>Abrir o descargar el PDF</a>
+            </p>
+        </div>
     </section>
     
-    <a class="btn" href="pages/agenda.html" style="margin-top:8px">Agenda <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a>
-
     <section class="py-12 md:pt-16 lg:pt-20 px-4 sm:px-6 lg:px-8 bg-white">
         <div class="max-w-screen-2xl mx-auto px-8">
             <div class="max-w-xl mx-auto text-center mb-16">
@@ -286,6 +295,7 @@
         </div>
     </section>
 
+     
 
     <section id="inscripcion" class="wrap section">
         <div class="head-row">
